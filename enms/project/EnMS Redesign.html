@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>EnMS — UI Redesign System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css"/>
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; background: #11151D; font-family: 'Inter', sans-serif; }
+    #root { height: 100%; }
+  </style>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="primitives.jsx"></script>
+  <script type="text/babel" src="screens-tokens.jsx"></script>
+  <script type="text/babel" src="screens-a.jsx"></script>
+  <script type="text/babel" src="screens-b.jsx"></script>
+  <script type="text/babel" src="screens-c.jsx"></script>
+  <script type="text/babel" src="screens-extras.jsx"></script>
+  <script type="text/babel" src="screens-handoff.jsx"></script>
+
+  <script type="text/babel" data-presets="react">
+    const { useEffect: useEffectMain } = React;
+
+    const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+      "accent": "#10B981",
+      "radius": "default",
+      "density": "comfortable",
+      "navStyle": "top",
+      "theme": "light"
+    }/*EDITMODE-END*/;
+
+    function App() {
+      const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+      // Apply tweaks to <html>
+      useEffectMain(() => {
+        document.documentElement.dataset.radius = tweaks.radius;
+        document.documentElement.dataset.density = tweaks.density;
+        document.documentElement.style.setProperty('--accent', tweaks.accent);
+        document.documentElement.classList.toggle('dark', tweaks.theme === 'dark');
+      }, [tweaks]);
+
+      return (
+        <>
+          <DesignCanvas
+            title="EnMS — UI Redesign System"
+            subtitle="Lovable-inspired redesign · tokens, screens, mobile, modals, handoff"
+          >
+            <DCSection id="system" title="01 · Design system">
+              <DCArtboard id="tokens" label="Tokens & primitives" width={1200} height={2080}>
+                <TokensScreen/>
+              </DCArtboard>
+            </DCSection>
+
+            <DCSection id="auth" title="02 · Auth">
+              <DCArtboard id="login-desktop" label="Login · desktop" width={1440} height={900}>
+                <LoginScreen/>
+              </DCArtboard>
+              <DCArtboard id="login-mobile" label="Login · mobile" width={390} height={844}>
+                <LoginScreen mobile/>
+              </DCArtboard>
+            </DCSection>
+
+            <DCSection id="properties" title="03 · Properties launcher">
+              <DCArtboard id="props-desktop" label="Properties · desktop" width={1440} height={1100}>
+                <PropertiesScreen/>
+              </DCArtboard>
+              <DCArtboard id="props-mobile" label="Properties · mobile" width={390} height={1400}>
+                <PropertiesScreen mobile/>
+              </DCArtboard>
+            </DCSection>
+
+            <DCSection id="dashboard" title="04 · Dashboard">
+              <DCArtboard id="dash-desktop" label="Dashboard · desktop" width={1440} height={1180}>
+                <DashboardScreen/>
+              </DCArtboard>
+              <DCArtboard id="dash-mobile" label="Dashboard · mobile" width={390} height={1750}>
+                <DashboardScreen mobile/>
+              </DCArtboard>
+              <DCArtboard id="dash-extras" label="Dashboard · extras" width={1440} height={1500}>
+                <DashboardExtras/>
+              </DCArtboard>
+            </DCSection>
+
+            <DCSection id="meters" title="05 · Meters · raw + derived">
+              <DCArtboard id="meters-desktop" label="Meters · desktop" width={1440} height={1280}>
+                <MetersScreen/>
+              </DCArtboard>
+              <DCArtboard id="meters-mobile" label="Meters · mobile" width={390} height={1280}>
+                <MetersScreen mobile/>
+              </DCArtboard>
+            </DCSection>
+
+            <DCSection id="usage" title="06 · Monthly Usage">
+              <DCArtboard id="usage-desktop" label="Usage · desktop" width={1440} height={1100}>
+                <UsageScreen/>
+              </DCArtboard>
+              <DCArtboard id="usage-mobile" label="Usage · mobile" width={390} height={1700}>
+                <UsageScreen mobile/>
+              </DCArtboard>
+            </DCSection>
+
+            <DCSection id="secondary" title="07 · Operational · Comparison · Experimental · Admin">
+              <DCArtboard id="operational" label="Operational" width={1440} height={800}>
+                <SecondaryScreen which="operational"/>
+              </DCArtboard>
+              <DCArtboard id="comparison" label="Comparison" width={1440} height={900}>
+                <SecondaryScreen which="comparison"/>
+              </DCArtboard>
+              <DCArtboard id="experimental" label="Experimental" width={1440} height={780}>
+                <SecondaryScreen which="experimental"/>
+              </DCArtboard>
+              <DCArtboard id="admin" label="Admin · users" width={1440} height={900}>
+                <SecondaryScreen which="admin"/>
+              </DCArtboard>
+            </DCSection>
+
+            <DCSection id="modals" title="08 · Modals & sheets">
+              <DCArtboard id="modal-stack" label="Patterns" width={1440} height={1100}>
+                <ModalsScreen/>
+              </DCArtboard>
+            </DCSection>
+
+            <DCSection id="handoff" title="09 · Claude Code handoff">
+              <DCArtboard id="handoff-doc" label="Implementation handoff" width={880} height={1500}>
+                <HandoffScreen/>
+              </DCArtboard>
+            </DCSection>
+          </DesignCanvas>
+
+          <TweaksPanel title="Tweaks">
+            <TweakSection title="Theme">
+              <TweakRadio
+                label="Mode"
+                value={tweaks.theme}
+                options={[{value:'light',label:'Light'},{value:'dark',label:'Dark'}]}
+                onChange={v => setTweak('theme', v)}
+              />
+            </TweakSection>
+            <TweakSection title="Accent">
+              <TweakColor label="Primary accent" value={tweaks.accent} onChange={v => setTweak('accent', v)}/>
+              <div style={{ display: 'flex', gap: 6, marginTop: 8, flexWrap: 'wrap' }}>
+                {[
+                  ['Emerald', '#10B981'], ['Indigo', '#6366F1'], ['Blue', '#3B82F6'],
+                  ['Amber', '#F59E0B'], ['Cyan', '#0EA5E9']
+                ].map(([n,v]) => (
+                  <button key={v} onClick={() => setTweak('accent', v)} style={{
+                    border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6,
+                    background: 'rgba(255,255,255,.05)', color: '#cbd5e1',
+                    padding: '4px 8px', borderRadius: 6, fontSize: 11
+                  }}>
+                    <span style={{ width: 10, height: 10, borderRadius: '50%', background: v }}/>
+                    {n}
+                  </button>
+                ))}
+              </div>
+            </TweakSection>
+            <TweakSection title="Shape">
+              <TweakRadio
+                label="Radius"
+                value={tweaks.radius}
+                options={[{value:'sharp',label:'Sharp'},{value:'default',label:'Default'},{value:'rounded',label:'Round'}]}
+                onChange={v => setTweak('radius', v)}
+              />
+              <TweakRadio
+                label="Density"
+                value={tweaks.density}
+                options={[{value:'compact',label:'Compact'},{value:'comfortable',label:'Comfortable'}]}
+                onChange={v => setTweak('density', v)}
+              />
+            </TweakSection>
+            <TweakSection title="Layout">
+              <TweakRadio
+                label="Navigation"
+                value={tweaks.navStyle}
+                options={[{value:'top',label:'Top tabs'},{value:'sidebar',label:'Sidebar'}]}
+                onChange={v => setTweak('navStyle', v)}
+              />
+              <div style={{ fontSize: 10.5, color: '#94a3b8', marginTop: 6, lineHeight: 1.4 }}>
+                Top-tabs is the prototype's default and matches the existing AppShell. Sidebar is a forward-looking option for the handoff.
+              </div>
+            </TweakSection>
+          </TweaksPanel>
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
+</html>

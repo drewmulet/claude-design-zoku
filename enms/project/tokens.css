@@ -1,0 +1,286 @@
+/* ============================================================
+   EnMS Redesign — Design Tokens
+   ============================================================ */
+
+:root {
+  /* ---------- Surfaces (light) ---------- */
+  --app-bg: #F7F8FA;
+  --surface-1: #FFFFFF;
+  --surface-2: #FBFCFD;
+  --surface-muted: #F1F3F6;
+  --surface-glass: rgba(255, 255, 255, 0.72);
+
+  /* ---------- Foreground ---------- */
+  --fg-primary: #0B1220;
+  --fg-secondary: #475067;
+  --fg-tertiary: #6B7488;
+  --fg-disabled: #A6ADBE;
+  --fg-on-accent: #FFFFFF;
+
+  /* ---------- Borders ---------- */
+  --border-soft: #E6E9EF;
+  --border-strong: #D6DBE3;
+  --border-focus: var(--accent);
+
+  /* ---------- Accent (primary) — refined emerald ---------- */
+  --accent: #10B981;
+  --accent-hover: #0EA372;
+  --accent-pressed: #0B8A60;
+  --accent-soft: #E6FAF1;
+  --accent-soft-fg: #065F46;
+
+  /* ---------- Status ---------- */
+  --status-success: #10B981;
+  --status-success-soft: #E6FAF1;
+  --status-warning: #F59E0B;
+  --status-warning-soft: #FEF6E3;
+  --status-danger: #EF4444;
+  --status-danger-soft: #FDECEC;
+  --status-info: #3B82F6;
+  --status-info-soft: #E8F0FE;
+  --status-neutral: #6B7488;
+  --status-neutral-soft: #EEF0F4;
+
+  /* ---------- Energy palette (refined, cohesive) ---------- */
+  --energy-electricity: #2F6BFF;       /* deep blue   */
+  --energy-gas:         #F59E0B;       /* amber       */
+  --energy-water:       #06B6D4;       /* cyan        */
+  --energy-district-heat:#E11D48;      /* rose-red    */
+  --energy-district-cool:#7C3AED;      /* violet      */
+  --energy-hot-water:   #EC4899;       /* pink        */
+  --energy-heating-total:#B45309;      /* dark amber  */
+
+  --energy-electricity-soft: #E8F0FF;
+  --energy-gas-soft:         #FEF3DB;
+  --energy-water-soft:       #DEF7FB;
+  --energy-district-heat-soft:#FCE4EA;
+  --energy-district-cool-soft:#EDE5FB;
+  --energy-hot-water-soft:   #FCE3F0;
+  --energy-heating-total-soft:#F5E5D1;
+
+  /* ---------- Radii ---------- */
+  --r-pill: 999px;
+  --r-input: 10px;
+  --r-button: 12px;
+  --r-card: 16px;
+  --r-panel: 20px;
+  --r-modal: 22px;
+
+  /* ---------- Shadows ---------- */
+  --shadow-card: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.08);
+  --shadow-modal: 0 24px 48px -12px rgba(15,23,42,.18), 0 4px 12px rgba(15,23,42,.06);
+  --shadow-pop:   0 8px 24px -8px rgba(15,23,42,.18), 0 2px 4px rgba(15,23,42,.04);
+  --shadow-inset: inset 0 0 0 1px var(--border-soft);
+
+  /* ---------- Spacing ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 56px;
+  --space-10: 72px;
+
+  /* ---------- Type ---------- */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-numeric: 'Inter', sans-serif;
+
+  /* Zoku logo: source is white-on-transparent. Invert it on light surfaces. */
+  --zoku-logo-filter: invert(1);
+}
+
+/* ============================================================
+   Dark mode
+   ============================================================ */
+.dark {
+  --app-bg: #0B0E14;
+  --surface-1: #11151D;
+  --surface-2: #161B25;
+  --surface-muted: #1A202C;
+  --surface-glass: rgba(17, 21, 29, 0.72);
+
+  --fg-primary: #F1F4F8;
+  --fg-secondary: #B4BCCE;
+  --fg-tertiary: #8993A8;
+  --fg-disabled: #5B6478;
+  --fg-on-accent: #06231A;
+
+  --border-soft: #1F2632;
+  --border-strong: #2A3242;
+
+  --accent: #34D399;
+  --accent-hover: #4ADBA5;
+  --accent-pressed: #1FB781;
+  --accent-soft: rgba(52,211,153,.12);
+  --accent-soft-fg: #6EE7B7;
+
+  --status-success-soft: rgba(52,211,153,.14);
+  --status-warning-soft: rgba(245,158,11,.14);
+  --status-danger-soft:  rgba(239,68,68,.14);
+  --status-info-soft:    rgba(59,130,246,.14);
+  --status-neutral-soft: rgba(180,188,206,.10);
+
+  --energy-electricity-soft: rgba(47,107,255,.14);
+  --energy-gas-soft:         rgba(245,158,11,.14);
+  --energy-water-soft:       rgba(6,182,212,.14);
+  --energy-district-heat-soft: rgba(225,29,72,.14);
+  --energy-district-cool-soft: rgba(124,58,237,.16);
+  --energy-hot-water-soft:   rgba(236,72,153,.14);
+  --energy-heating-total-soft: rgba(180,83,9,.18);
+
+  --shadow-card: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.5);
+  --shadow-modal: 0 24px 48px -12px rgba(0,0,0,.7), 0 4px 12px rgba(0,0,0,.4);
+
+  /* In dark mode the white logo renders directly */
+  --zoku-logo-filter: none;
+}
+
+/* ============================================================
+   Density tweaks
+   ============================================================ */
+[data-density="compact"]  { --row-h: 36px; --pad-y: 10px; --pad-x: 12px; --gap: 12px; }
+[data-density="comfortable"] { --row-h: 44px; --pad-y: 14px; --pad-x: 16px; --gap: 16px; }
+
+[data-radius="sharp"]   { --r-card: 8px;  --r-panel: 10px; --r-modal: 12px; --r-button: 6px;  --r-input: 6px; }
+[data-radius="default"] { --r-card: 16px; --r-panel: 20px; --r-modal: 22px; --r-button: 12px; --r-input: 10px; }
+[data-radius="rounded"] { --r-card: 22px; --r-panel: 26px; --r-modal: 28px; --r-button: 16px; --r-input: 14px; }
+
+/* ============================================================
+   Base utilities used throughout mocks
+   ============================================================ */
+.ems {
+  font-family: var(--font-sans);
+  color: var(--fg-primary);
+  background: var(--app-bg);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'cv11','ss01','ss03';
+  letter-spacing: -0.005em;
+}
+
+.ems * { box-sizing: border-box; }
+
+.ems-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
+}
+.ems-panel {
+  background: var(--surface-1);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-panel);
+}
+.ems-muted-panel {
+  background: var(--surface-muted);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-card);
+}
+
+.ems-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.ems-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  font-size: 12.5px;
+  font-weight: 500;
+  background: var(--surface-1);
+  border: 1px solid var(--border-soft);
+  color: var(--fg-secondary);
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.ems-chip:hover { color: var(--fg-primary); border-color: var(--border-strong); }
+.ems-chip[data-active="true"] {
+  background: var(--fg-primary);
+  color: var(--surface-1);
+  border-color: var(--fg-primary);
+}
+
+.ems-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--r-button);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all .15s ease;
+  white-space: nowrap;
+}
+.ems-btn--primary { background: var(--fg-primary); color: var(--surface-1); }
+.ems-btn--primary:hover { background: #1F2937; }
+.ems-btn--accent  { background: var(--accent); color: var(--fg-on-accent); }
+.ems-btn--accent:hover { background: var(--accent-hover); }
+.ems-btn--ghost   { background: transparent; color: var(--fg-secondary); }
+.ems-btn--ghost:hover { background: var(--surface-muted); color: var(--fg-primary); }
+.ems-btn--outline { background: var(--surface-1); border-color: var(--border-soft); color: var(--fg-primary); }
+.ems-btn--outline:hover { border-color: var(--border-strong); }
+.ems-btn--danger  { background: var(--status-danger); color: white; }
+.ems-btn--sm { height: 30px; padding: 0 10px; font-size: 12.5px; border-radius: 8px; }
+.ems-btn--icon { width: 36px; padding: 0; }
+
+.ems-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--r-input);
+  border: 1px solid var(--border-soft);
+  background: var(--surface-1);
+  color: var(--fg-primary);
+  font-size: 13px;
+  font-family: inherit;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.ems-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.ems-input::placeholder { color: var(--fg-tertiary); }
+
+.ems-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.ems-h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.ems-h2 { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; }
+.ems-h3 { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+.ems-num { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+.ems-divider { height: 1px; background: var(--border-soft); }
+
+/* Subtle dotted background for empty states / canvas wells */
+.ems-dotted-bg {
+  background-image: radial-gradient(circle at 1px 1px, var(--border-soft) 1px, transparent 0);
+  background-size: 14px 14px;
+}
+
+/* Scrollbars (where used) */
+.ems-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.ems-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+.ems-scroll::-webkit-scrollbar-track { background: transparent; }
